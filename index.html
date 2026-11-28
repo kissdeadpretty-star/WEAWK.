@@ -482,17 +482,18 @@ orderForm?.addEventListener("submit",e=>{
   const data=new FormData(orderForm);
   const files=[...(orderForm.querySelector('[name="attachments"]')?.files||[])].map(f=>f.name);
   const message=[
-    "НОВАЯ ЗАЯВКА — WEAWK®","",
+    "Здравствуйте, хочу заказать у вас работу",
+    "",
     "Услуга: "+data.get("service"),
-    "Описание: "+data.get("description"),
+    "Описание заказа: "+data.get("description"),
     "Персонаж / игра / тематика: "+(data.get("character")||"Не указано"),
     "Срочность: "+data.get("urgency"),
-    "Файлы: "+(files.length?files.join(", "):"Не приложены")
-  ].join("\\n");
+    "Референсы: "+(files.length?files.join(", ")+" (прикреплю в этом чате)":"Не приложены")
+  ].join("\n");
   const url="https://t.me/Diilyeva?text="+encodeURIComponent(message);
   document.getElementById("orderFeedback").textContent=files.length
-    ?"Telegram откроется с текстом заявки. Выбранные файлы нужно прикрепить вручную в чате."
-    :"Текст заявки готов в Telegram. Проверь сообщение и нажми «Отправить».";
+    ?"Откроется Telegram с заполненным сообщением. Файлы-референсы нужно будет прикрепить в чате вручную."
+    :"Откроется Telegram с заполненным сообщением. Проверь его и нажми «Отправить».";
   window.open(url,"_blank","noopener");
 });
 
