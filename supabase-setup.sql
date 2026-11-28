@@ -12,8 +12,10 @@ create table if not exists public.orders (
 
 alter table public.orders enable row level security;
 
--- Клиенты могут только создавать заявки. Читать/изменять заявки может только вошедший администратор.
+-- Клиенты могут только создавать заявки
 drop policy if exists "public can submit orders" on public.orders;
+drop policy if exists "Allow clients to create orders" on public.orders;
+
 create policy "public can submit orders"
 on public.orders for insert
 to anon, authenticated
@@ -22,18 +24,20 @@ with check (
   and length(details) between 1 and 5000
 );
 
+-- Читать и изменять заказы может только владелец админ-аккаунта
 drop policy if exists "authenticated admin can read orders" on public.orders;
+drop policy if exists "authenticated admin can update orders" on public.orders;
+
 create policy "authenticated admin can read orders"
 on public.orders for select
 to authenticated
-using (auth.uid() is not null);
+using ((auth.jwt() ->> 'email') = 'bbiesbb@weawk.local');
 
-drop policy if exists "authenticated admin can update orders" on public.orders;
 create policy "authenticated admin can update orders"
 on public.orders for update
 to authenticated
-using (auth.uid() is not null)
-with check (auth.uid() is not null);
+using ((auth.jwt() ->> 'email') = 'bbiesbb@weawk.local')
+with check ((auth.jwt() ->> 'email') = 'bbiesbb@weawk.local');
 
 -- ВАЖНО: отключи публичную регистрацию пользователей в Supabase Auth.
 -- Создай только одного пользователя вручную:
