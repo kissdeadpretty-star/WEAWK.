@@ -508,17 +508,9 @@ orderForm?.addEventListener("submit",e=>{
     ?"Откроется Telegram с готовым текстом. Референсы нужно будет прикрепить отдельно."
     :"Откроется Telegram с готовым текстом заявки.";
 
-  // Inside Telegram Mini App, use Telegram's supported link-opening method.
-  // Outside Telegram, fall back to normal navigation.
-  try{
-    if(window.Telegram?.WebApp?.openTelegramLink){
-      window.Telegram.WebApp.openTelegramLink(url);
-    }else{
-      window.location.href=url;
-    }
-  }catch(error){
-    window.location.href=url;
-  }
+  // Navigate directly to the tested t.me draft-message URL.
+  // openTelegramLink may drop the ?text= parameter in some Telegram clients.
+  window.location.assign(url);
 });
 
 </script>
