@@ -479,22 +479,46 @@ updateCinematicParallax();
 const orderForm=document.getElementById("orderForm");
 orderForm?.addEventListener("submit",e=>{
   e.preventDefault();
-  const data=new FormData(orderForm);
-  const files=[...(orderForm.querySelector('[name="attachments"]')?.files||[])].map(f=>f.name);
+
+  const service=orderForm.elements.namedItem("service")?.value?.trim() || "";
+  const description=orderForm.elements.namedItem("description")?.value?.trim() || "";
+  const character=orderForm.elements.namedItem("character")?.value?.trim() || "Не указано";
+  const urgency=orderForm.querySelector('input[name="urgency"]:checked')?.value || "";
+  const fileInput=orderForm.querySelector('input[name="attachments"]');
+  const files=[...(fileInput?.files || [])].map(file=>file.name);
+
+  if(!service || !description || !urgency){
+    orderForm.reportValidity();
+    return;
+  }
+
   const message=[
     "Здравствуйте, хочу заказать у вас работу",
     "",
-    "Услуга: "+data.get("service"),
-    "Описание заказа: "+data.get("description"),
-    "Персонаж / игра / тематика: "+(data.get("character")||"Не указано"),
-    "Срочность: "+data.get("urgency"),
-    "Референсы: "+(files.length?files.join(", ")+" (прикреплю в этом чате)":"Не приложены")
+    "Услуга: "+service,
+    "Описание заказа: "+description,
+    "Персонаж / игра / тематика: "+character,
+    "Срочность: "+urgency,
+    "Референсы: "+(files.length ? files.join(", ")+" (прикреплю отдельно)" : "Не приложены")
   ].join("\n");
+
   const url="https://t.me/Diilyeva?text="+encodeURIComponent(message);
-  document.getElementById("orderFeedback").textContent=files.length
-    ?"Откроется Telegram с заполненным сообщением. Файлы-референсы нужно будет прикрепить в чате вручную."
-    :"Откроется Telegram с заполненным сообщением. Проверь его и нажми «Отправить».";
-  window.open(url,"_blank","noopener");
+  const feedback=document.getElementById("orderFeedback");
+  if(feedback) feedback.textContent=files.length
+    ?"Откроется Telegram с готовым текстом. Референсы нужно будет прикрепить отдельно."
+    :"Откроется Telegram с готовым текстом заявки.";
+
+  // Inside Telegram Mini App, use Telegram's supported link-opening method.
+  // Outside Telegram, fall back to normal navigation.
+  try{
+    if(window.Telegram?.WebApp?.openTelegramLink){
+      window.Telegram.WebApp.openTelegramLink(url);
+    }else{
+      window.location.href=url;
+    }
+  }catch(error){
+    window.location.href=url;
+  }
 });
 
 </script>
