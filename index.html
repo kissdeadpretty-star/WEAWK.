@@ -262,6 +262,22 @@ section .wrap{position:relative;z-index:1}
 }
 @media(max-width:760px){.price-heading{gap:15px}.price-avatar{width:76px;height:76px;flex:none}}
 
+
+.order-form{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:26px;border:1px solid #43232b;background:linear-gradient(135deg,rgba(229,9,45,.055),#101010 45%)}
+.order-field{display:flex;flex-direction:column;gap:9px;min-width:0;border:0;padding:0;margin:0}
+.order-field>span,.order-field legend{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#c9c0c0}
+.order-field input[type=text],.order-field textarea,.order-field select,.order-field input[type=file]{width:100%;background:#090909;color:#f4f1ef;border:1px solid #33272a;padding:14px;font:inherit;font-size:13px;letter-spacing:0;border-radius:0}
+.order-field textarea{resize:vertical;min-height:115px;line-height:1.5}
+.order-field input:focus,.order-field textarea:focus,.order-field select:focus{border-color:var(--accent);outline:none}
+.order-field small{font-size:11px;line-height:1.5;color:var(--muted)}
+.order-urgency{display:flex;flex-direction:row;align-items:center;gap:22px;flex-wrap:wrap}
+.order-urgency legend{width:100%;margin-bottom:2px}
+.order-urgency label{display:flex;align-items:center;gap:8px;color:#ddd;font-size:13px}
+.order-urgency input{accent-color:var(--accent)}
+.order-submit{grid-column:1/-1;border:0;background:var(--accent);color:#fff;padding:17px 20px;font-size:11px;font-weight:800;letter-spacing:.12em;cursor:pointer}
+.order-feedback{grid-column:1/-1;color:var(--muted);font-size:12px;margin:0}
+@media(max-width:760px){.order-form{grid-template-columns:1fr;padding:18px}.order-submit,.order-feedback{grid-column:auto}}
+
 </style>
 </head>
 <body>
@@ -277,7 +293,7 @@ section .wrap{position:relative;z-index:1}
 <header class="wrap topbar">
   <a class="brand" href="#home">WEAWK<sup>®</sup></a>
   <nav class="nav" id="nav">
-    <a href="#work" data-i="navWork">Работы</a><a href="#services" data-i="navServices">Услуги</a><a href="#motion" data-i="navMotion">Анимации</a><a href="#reviews" data-i="navReviews">Отзывы</a><a href="#contact" data-i="navContact">Контакт</a>
+    <a href="#work" data-i="navWork">Работы</a><a href="#services" data-i="navServices">Услуги</a><a href="#motion" data-i="navMotion">Анимации</a><a href="#reviews" data-i="navReviews">Отзывы</a><a href="#order" data-i="navOrder">Заказ</a><a href="#contact" data-i="navContact">Контакт</a>
   </nav>
   <div class="right"><div class="lang"><button class="active" data-lang="ru">RU</button><button data-lang="en">EN</button></div><button class="menu" id="menu" aria-label="Open menu">MENU</button></div>
 </header>
@@ -314,15 +330,49 @@ section .wrap{position:relative;z-index:1}
 </div></section>
 <section id="reviews"><div class="wrap reveal">
   <div class="section-head"><div><div class="kicker">04 / WORDS</div><h2 data-i="reviewsTitle">ОТЗЫВЫ<br>КЛИЕНТОВ.</h2></div><p class="section-note"><a href="https://t.me/weathxseldesign/19" target="_blank" rel="noreferrer" data-i="reviewsNote">Смотреть отзывы клиентов в Telegram ↗</a></p></div>
-  <div class="reviews"><article class="review"><div class="stars">★★★★★</div><p data-i="rPlaceholder">Здесь появится реальный отзыв клиента после согласования публикации.</p><small>CLIENT / 01</small></article><article class="review"><div class="stars">★★★★★</div><p data-i="rPlaceholder">Здесь появится реальный отзыв клиента после согласования публикации.</p><small>CLIENT / 02</small></article><article class="review"><div class="stars">★★★★★</div><p data-i="rPlaceholder">Здесь появится реальный отзыв клиента после согласования публикации.</p><small>CLIENT / 03</small></article></div>
+  <div class="reviews">
+    <article class="review"><div class="stars">★★★★★</div><p>Хочу выразить огромную благодарность за такую красоту! 💋 Карточки для клана получились просто шикарные, всё настолько красиво, аккуратно и со вкусом, что глаз не оторвать! Видно, что человек вкладывает душу в свою работу, внимательно относится к деталям и действительно старается сделать всё на высшем уровне. Спасибо тебе огромное за такую красоту, талант и оперативность! Обязательно буду обращаться ещё. Ты большая умничка! 🫶</p><small>М</small></article>
+    <article class="review"><div class="stars">★★★★★</div><p>Посоветовали другие дизайнеры, никто не хотел браться за анимацию баннера, так как «сложное ТЗ». Очень благодарна Даше за такую яркую работу, учтено буквально каждое пожелание. Золотые ручки 🙏 Обязательно вернусь с новым заказом!)</p><small>Анастасия</small></article>
+    <article class="review"><div class="stars">★★★★★</div><p>Случайно наткнулась на работы Дарьи и ни разу не пожалела, Дарья учла все мои пожелания, отвечала быстро и объясняла, если я что-то не понимала, сделала мне 5 работ буквально за пару дней, все работы отличного качества и красивые по-своему, обязательно к ней ещё обращусь 🌟🐱</p><small>ℰ𝓀𝒶𝓉ℯ𝓇𝒾𝓃𝒶</small></article>
+  </div>
+</div></section>
+<section id="order"><div class="wrap reveal">
+  <div class="section-head"><div><div class="kicker">05 / START A PROJECT</div><h2 data-i="orderTitle">ОФОРМИТЬ<br>ЗАКАЗ.</h2></div><p class="section-note" data-i="orderNote">Заполни заявку — она подготовит сообщение для отправки в Telegram.</p></div>
+  <form class="order-form" id="orderForm">
+    <label class="order-field"><span data-i="orderServiceLabel">Выбери услугу *</span>
+      <select name="service" required>
+        <option value="" data-i="orderServicePlaceholder">Выбрать услугу</option>
+        <option>Аватарка</option><option>Логотип</option><option>Баннер</option>
+        <option>Шапка для YouTube / Twitch</option><option>Турнирные сетки</option>
+        <option>Плашка / оверлей для видео, Shorts, TikTok или стримов</option>
+        <option>Анимация к работе</option><option>Эмодзи для Telegram</option><option>Эмодзи UC</option><option>Другое</option>
+      </select>
+    </label>
+    <label class="order-field"><span data-i="orderDescriptionLabel">Описание заказа *</span>
+      <textarea name="description" rows="4" required placeholder="Расскажи, что именно нужно сделать, пожелания по стилю, цветам и деталям…"></textarea>
+    </label>
+    <label class="order-field"><span data-i="orderCharacterLabel">Персонаж / игра / тематика</span>
+      <input name="character" type="text" placeholder="Например: персонаж, игра или тематика проекта">
+    </label>
+    <fieldset class="order-field order-urgency"><legend data-i="orderUrgencyLabel">Срочность *</legend>
+      <label><input type="radio" name="urgency" value="Не срочно" required> <span data-i="orderNormal">Не срочно</span></label>
+      <label><input type="radio" name="urgency" value="Срочно"> <span data-i="orderUrgent">Срочно</span></label>
+    </fieldset>
+    <label class="order-field"><span data-i="orderFilesLabel">Прикрепить референсы / материалы</span>
+      <input name="attachments" type="file" multiple accept="image/*,.pdf,.zip,.psd,.mp4">
+      <small data-i="orderFilesHint">Файлы нужно будет отправить отдельным сообщением в Telegram после открытия чата.</small>
+    </label>
+    <button class="order-submit" type="submit" data-i="orderSubmit">ПЕРЕЙТИ К ОТПРАВКЕ В TELEGRAM ↗</button>
+    <p class="order-feedback" id="orderFeedback" aria-live="polite"></p>
+  </form>
 </div></section>
 <div class="wrap" id="contact"><div class="contact reveal"><div><div class="kicker" style="color:#4b080f">05 / LET'S TALK</div><h2 data-i="contactTitle">ЕСТЬ ИДЕЯ?<br>СОЗДАДИМ.</h2><p data-i="contactText">Открыта к интересным проектам и сотрудничеству. Напиши мне, чтобы обсудить свою идею.</p></div><a href="https://t.me/Diilyeva" target="_blank" rel="noreferrer" data-i="contactButton">НАПИСАТЬ В TELEGRAM ↗</a></div></div>
 </main>
 <footer class="wrap"><span>© WEAWK® 2026</span><span data-i="footerMid">INDEPENDENT VISUAL DESIGNER</span><a href="#home">BACK TO TOP ↑</a></footer>
 <script>
 const copy={
-ru:{navWork:"Работы",navServices:"Услуги",navMotion:"Анимации",navReviews:"Отзывы",navContact:"Контакт",heroEyebrow:"Независимый визуальный дизайнер · 2026",heroIntro:"Создаю визуалы, которые цепляют с первого взгляда. Графический дизайн, цифровая эстетика и выразительная визуальная подача.",metaOne:"Визуальная система",metaTwo:"Независимая практика",workTitle:"ИЗБРАННЫЕ<br>РАБОТЫ.",workNote:"Витрина визуального мира WEAWK. Кейсы и авторские эксперименты появятся здесь позже.",emptyTitle:"WORK IN PROGRESS — ПОРТФОЛИО СКОРО",emptyText:"Раздел уже подготовлен. Позже добавим твои работы, обложки проектов и подробные просмотры.",servicesTitle:"УСЛУГИ<br>& ПРАЙС.",servicesNote:"Выбери нужную услугу — итоговая стоимость зависит от сложности и деталей задачи.",s1:"Аватарка",s2:"Логотип",s3:"Баннер",s4:"Шапка для YouTube / Twitch и т. д.",s5:"Турнирные сетки",s6:"Плашка / оверлей для видео, Shorts, TikTok и стримов",s7:"Любая анимация к работам",s8:"Эмодзи для Telegram",sd8:"145 ₽ за штуку · набор от 5 шт.",s9:"Эмодзи UC",sd9:"245 ₽ за штуку · набор от 3 шт.",priceAvatar:"600 ₽",priceLogo:"ОТ 700 ₽",priceBanner:"ОТ 650 ₽",priceHeader:"ОТ 650 ₽",priceBrackets:"ОТ 600 ДО 1200 ₽",priceOverlay:"ОТ 2100 ₽",priceAnimation:"+500 ₽",priceEmoji:"145 ₽ / ШТ.",priceUcEmoji:"245 ₽ / ШТ.",priceNote:"Итоговая стоимость зависит от сложности и деталей задачи.",motionTitle:"ДВИЖЕНИЕ<br>И ХАРАКТЕР.",motionNote:"Небольшой фирменный motion-элемент. Позже сюда можно добавить реальные анимационные проекты.",reviewsTitle:"ОТЗЫВЫ<br>КЛИЕНТОВ.",reviewsNote:"Смотреть отзывы клиентов в Telegram ↗",rPlaceholder:"Здесь появится реальный отзыв клиента после согласования публикации.",contactTitle:"ЕСТЬ ИДЕЯ?<br>СОЗДАДИМ.",contactText:"Открыта к интересным проектам и сотрудничеству. Напиши мне, чтобы обсудить свою идею.",contactButton:"НАПИСАТЬ В TELEGRAM ↗",footerMid:"INDEPENDENT VISUAL DESIGNER"},
-en:{navWork:"Work",navServices:"Services",navMotion:"Motion",navReviews:"Reviews",navContact:"Contact",heroEyebrow:"Independent visual designer · 2026",heroIntro:"I create visuals that make an impression at first glance. Graphic design, digital aesthetics and expressive visual direction.",metaOne:"Visual direction",metaTwo:"Independent practice",workTitle:"SELECTED<br>WORK.",workNote:"Projects, visual experiments and selected design case studies will live here.",emptyTitle:"PORTFOLIO COMING SOON",emptyText:"The section is ready. Your projects, covers and detailed case views can be added later.",servicesTitle:"SERVICES<br>& PRICING.",servicesNote:"Choose a service — final pricing depends on the complexity and details.",s1:"Avatar",s2:"Logo",s3:"Banner",s4:"YouTube / Twitch header, etc.",s5:"Tournament brackets",s6:"Video / Shorts / TikTok / stream overlay",s7:"Animation added to any design",s8:"Telegram emoji",sd8:"145 ₽ each · minimum set of 5.",s9:"UC emoji",sd9:"245 ₽ each · minimum set of 3.",priceAvatar:"600 ₽",priceLogo:"FROM 700 ₽",priceBanner:"FROM 650 ₽",priceHeader:"FROM 650 ₽",priceBrackets:"FROM 600 TO 1200 ₽",priceOverlay:"FROM 2100 ₽",priceAnimation:"+500 ₽",priceEmoji:"145 ₽ / EA.",priceUcEmoji:"245 ₽ / EA.",priceNote:"Final pricing depends on the complexity and details.",motionTitle:"MOTION<br>& ATTITUDE.",motionNote:"A small branded motion element. Real animation projects can be added here later.",reviewsTitle:"CLIENT<br>REVIEWS.",reviewsNote:"View client reviews on Telegram ↗",rPlaceholder:"Client testimonial placeholder — add the approved text here.",contactTitle:"HAVE AN IDEA?<br>LET'S CREATE.",contactText:"Open to interesting projects and collaborations. Send a message to discuss your idea.",contactButton:"MESSAGE ON TELEGRAM ↗",footerMid:"INDEPENDENT VISUAL DESIGNER"}
+ru:{navWork:"Работы",navServices:"Услуги",navMotion:"Анимации",navReviews:"Отзывы",navOrder:"Заказ",navContact:"Контакт",heroEyebrow:"Независимый визуальный дизайнер · 2026",heroIntro:"Создаю визуалы, которые цепляют с первого взгляда. Графический дизайн, цифровая эстетика и выразительная визуальная подача.",metaOne:"Визуальная система",metaTwo:"Независимая практика",workTitle:"ИЗБРАННЫЕ<br>РАБОТЫ.",workNote:"Витрина визуального мира WEAWK. Кейсы и авторские эксперименты появятся здесь позже.",emptyTitle:"WORK IN PROGRESS — ПОРТФОЛИО СКОРО",emptyText:"Раздел уже подготовлен. Позже добавим твои работы, обложки проектов и подробные просмотры.",servicesTitle:"УСЛУГИ<br>& ПРАЙС.",servicesNote:"Выбери нужную услугу — итоговая стоимость зависит от сложности и деталей задачи.",s1:"Аватарка",s2:"Логотип",s3:"Баннер",s4:"Шапка для YouTube / Twitch и т. д.",s5:"Турнирные сетки",s6:"Плашка / оверлей для видео, Shorts, TikTok и стримов",s7:"Любая анимация к работам",s8:"Эмодзи для Telegram",sd8:"145 ₽ за штуку · набор от 5 шт.",s9:"Эмодзи UC",sd9:"245 ₽ за штуку · набор от 3 шт.",priceAvatar:"600 ₽",priceLogo:"ОТ 700 ₽",priceBanner:"ОТ 650 ₽",priceHeader:"ОТ 650 ₽",priceBrackets:"ОТ 600 ДО 1200 ₽",priceOverlay:"ОТ 2100 ₽",priceAnimation:"+500 ₽",priceEmoji:"145 ₽ / ШТ.",priceUcEmoji:"245 ₽ / ШТ.",priceNote:"Итоговая стоимость зависит от сложности и деталей задачи.",motionTitle:"ДВИЖЕНИЕ<br>И ХАРАКТЕР.",motionNote:"Небольшой фирменный motion-элемент. Позже сюда можно добавить реальные анимационные проекты.",reviewsTitle:"ОТЗЫВЫ<br>КЛИЕНТОВ.",reviewsNote:"Смотреть отзывы клиентов в Telegram ↗",rPlaceholder:"Здесь появится реальный отзыв клиента после согласования публикации.",contactTitle:"ЕСТЬ ИДЕЯ?<br>СОЗДАДИМ.",contactText:"Открыта к интересным проектам и сотрудничеству. Напиши мне, чтобы обсудить свою идею.",contactButton:"НАПИСАТЬ В TELEGRAM ↗",orderTitle:"ОФОРМИТЬ<br>ЗАКАЗ.",orderNote:"Заполни заявку — она подготовит сообщение для отправки в Telegram.",orderServiceLabel:"Выбери услугу *",orderServicePlaceholder:"Выбрать услугу",orderDescriptionLabel:"Описание заказа *",orderCharacterLabel:"Персонаж / игра / тематика",orderUrgencyLabel:"Срочность *",orderNormal:"Не срочно",orderUrgent:"Срочно",orderFilesLabel:"Прикрепить референсы / материалы",orderFilesHint:"Файлы нужно будет отправить отдельным сообщением в Telegram после открытия чата.",orderSubmit:"ПЕРЕЙТИ К ОТПРАВКЕ В TELEGRAM ↗",footerMid:"INDEPENDENT VISUAL DESIGNER"},
+en:{navWork:"Work",navServices:"Services",navMotion:"Motion",navReviews:"Reviews",navOrder:"Order",navContact:"Contact",heroEyebrow:"Independent visual designer · 2026",heroIntro:"I create visuals that make an impression at first glance. Graphic design, digital aesthetics and expressive visual direction.",metaOne:"Visual direction",metaTwo:"Independent practice",workTitle:"SELECTED<br>WORK.",workNote:"Projects, visual experiments and selected design case studies will live here.",emptyTitle:"PORTFOLIO COMING SOON",emptyText:"The section is ready. Your projects, covers and detailed case views can be added later.",servicesTitle:"SERVICES<br>& PRICING.",servicesNote:"Choose a service — final pricing depends on the complexity and details.",s1:"Avatar",s2:"Logo",s3:"Banner",s4:"YouTube / Twitch header, etc.",s5:"Tournament brackets",s6:"Video / Shorts / TikTok / stream overlay",s7:"Animation added to any design",s8:"Telegram emoji",sd8:"145 ₽ each · minimum set of 5.",s9:"UC emoji",sd9:"245 ₽ each · minimum set of 3.",priceAvatar:"600 ₽",priceLogo:"FROM 700 ₽",priceBanner:"FROM 650 ₽",priceHeader:"FROM 650 ₽",priceBrackets:"FROM 600 TO 1200 ₽",priceOverlay:"FROM 2100 ₽",priceAnimation:"+500 ₽",priceEmoji:"145 ₽ / EA.",priceUcEmoji:"245 ₽ / EA.",priceNote:"Final pricing depends on the complexity and details.",motionTitle:"MOTION<br>& ATTITUDE.",motionNote:"A small branded motion element. Real animation projects can be added here later.",reviewsTitle:"CLIENT<br>REVIEWS.",reviewsNote:"View client reviews on Telegram ↗",rPlaceholder:"Client testimonial placeholder — add the approved text here.",contactTitle:"HAVE AN IDEA?<br>LET'S CREATE.",contactText:"Open to interesting projects and collaborations. Send a message to discuss your idea.",contactButton:"MESSAGE ON TELEGRAM ↗",orderTitle:"PLACE AN<br>ORDER.",orderNote:"Fill out the request — it will prepare a message for Telegram.",orderServiceLabel:"Choose a service *",orderServicePlaceholder:"Select a service",orderDescriptionLabel:"Order description *",orderCharacterLabel:"Character / game / theme",orderUrgencyLabel:"Urgency *",orderNormal:"Not urgent",orderUrgent:"Urgent",orderFilesLabel:"Attach references / materials",orderFilesHint:"Send files separately in Telegram after the chat opens.",orderSubmit:"CONTINUE TO TELEGRAM ↗",footerMid:"INDEPENDENT VISUAL DESIGNER"}
 };
 function setLang(lang){document.documentElement.lang=lang;document.querySelectorAll("[data-i]").forEach(el=>{const key=el.dataset.i;if(copy[lang][key])el.innerHTML=copy[lang][key]});document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));}
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
@@ -424,6 +474,27 @@ function updateCinematicParallax(){
 window.addEventListener('scroll', updateCinematicParallax, { passive: true });
 window.addEventListener('resize', updateCinematicParallax);
 updateCinematicParallax();
+
+
+const orderForm=document.getElementById("orderForm");
+orderForm?.addEventListener("submit",e=>{
+  e.preventDefault();
+  const data=new FormData(orderForm);
+  const files=[...(orderForm.querySelector('[name="attachments"]')?.files||[])].map(f=>f.name);
+  const message=[
+    "НОВАЯ ЗАЯВКА — WEAWK®","",
+    "Услуга: "+data.get("service"),
+    "Описание: "+data.get("description"),
+    "Персонаж / игра / тематика: "+(data.get("character")||"Не указано"),
+    "Срочность: "+data.get("urgency"),
+    "Файлы: "+(files.length?files.join(", "):"Не приложены")
+  ].join("\\n");
+  const url="https://t.me/Diilyeva?text="+encodeURIComponent(message);
+  document.getElementById("orderFeedback").textContent=files.length
+    ?"Telegram откроется с текстом заявки. Выбранные файлы нужно прикрепить вручную в чате."
+    :"Текст заявки готов в Telegram. Проверь сообщение и нажми «Отправить».";
+  window.open(url,"_blank","noopener");
+});
 
 </script>
 </body></html>
