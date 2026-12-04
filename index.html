@@ -291,9 +291,25 @@ section .wrap{position:relative;z-index:1}
 .portfolio-date{margin-top:22px;color:#777;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
 @media(max-width:760px){.portfolio-grid{grid-template-columns:1fr;gap:12px}.portfolio-card figcaption{left:15px;right:15px;bottom:14px}}
 
+
+/* WEAWK NEW YEAR — DARK WINTER EDITION */
+body.winter-mode:before,body.winter-mode:after{content:"";position:fixed;inset:-12vh 0 0;z-index:20;pointer-events:none;background-repeat:repeat;background-size:380px 380px;opacity:.34}
+body.winter-mode:before{background-image:radial-gradient(2px 2px at 30px 40px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 130px 170px,#fff 98%,transparent),radial-gradient(2px 2px at 270px 90px,#f5dce0 98%,transparent),radial-gradient(1px 1px at 330px 300px,#fff 98%,transparent);animation:weawkSnow 18s linear infinite}
+body.winter-mode:after{background-image:radial-gradient(2px 2px at 80px 120px,rgba(255,255,255,.9) 98%,transparent),radial-gradient(1px 1px at 210px 30px,rgba(255,220,225,.9) 98%,transparent),radial-gradient(2px 2px at 350px 220px,rgba(255,255,255,.8) 98%,transparent);background-size:520px 520px;opacity:.2;animation:weawkSnow 27s linear infinite}
+@keyframes weawkSnow{from{transform:translateY(-3%)}to{transform:translateY(18%)}}
+.winter-toggle{position:fixed;z-index:50;right:22px;bottom:22px;border:1px solid rgba(255,255,255,.22);background:rgba(12,12,14,.82);backdrop-filter:blur(14px);color:#f4eeee;padding:12px 16px;border-radius:999px;font:inherit;font-size:10px;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 35px rgba(0,0,0,.35);transition:.25s}
+.winter-toggle:hover{border-color:#d52b42;color:#ff6578;transform:translateY(-2px)}
+body.winter-mode .hero{box-shadow:inset 0 0 100px rgba(150,10,30,.08)}
+body.winter-mode .ticker{border-color:rgba(180,35,55,.35)}
+body.winter-mode .portfolio-card{box-shadow:0 12px 45px rgba(100,0,18,.12)}
+body.winter-mode .section-head h2:after{content:" ✳";font-size:.35em;color:#c5aeb2;vertical-align:top}
+@media(prefers-reduced-motion:reduce){body.winter-mode:before,body.winter-mode:after{animation:none}}
+@media(max-width:760px){.winter-toggle{right:12px;bottom:12px;padding:10px 13px;font-size:9px}}
+
 </style>
 </head>
-<body>
+<body class="winter-mode">
+<button class="winter-toggle" id="winterToggle" type="button" aria-pressed="true">✳ ЗИМНИЙ РЕЖИМ</button>
 <div class="intro-loader" id="introLoader" aria-label="WEAWK loading">
   <div class="loader-noise"></div>
   <div class="loader-logo">WEAWK<span>®</span></div>
@@ -533,4 +549,18 @@ orderForm?.addEventListener("submit",e=>{
 });
 
 </script>
+
+// WEAWK winter theme toggle
+(function(){
+  const btn=document.getElementById("winterToggle");
+  if(!btn) return;
+  const apply=on=>{
+    document.body.classList.toggle("winter-mode",on);
+    btn.setAttribute("aria-pressed",String(on));
+    btn.textContent=on?"✳ ЗИМНИЙ РЕЖИМ":"✦ ОБЫЧНЫЙ РЕЖИМ";
+  };
+  apply(true);
+  btn.addEventListener("click",()=>apply(!document.body.classList.contains("winter-mode")));
+})();
+
 </body></html>
