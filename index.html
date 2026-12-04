@@ -292,11 +292,11 @@ section .wrap{position:relative;z-index:1}
 @media(max-width:760px){.portfolio-grid{grid-template-columns:1fr;gap:12px}.portfolio-card figcaption{left:15px;right:15px;bottom:14px}}
 
 
-/* WEAWK subtle falling snow — no controls */
-#weawk-snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999;overflow:hidden}
-.weawk-flake{position:absolute;top:-24px;color:rgba(255,255,255,.9);font-family:Arial,sans-serif;line-height:1;text-shadow:0 0 7px rgba(255,255,255,.55);will-change:transform;animation:weawk-fall linear infinite}
-@keyframes weawk-fall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}10%{opacity:.85}85%{opacity:.75}100%{transform:translate3d(var(--drift),110vh,0) rotate(240deg);opacity:0}}
-@media(prefers-reduced-motion:reduce){#weawk-snow{display:none}}
+/* WEAWK visible snowfall */
+#weawk-snow-layer{position:fixed;inset:0;z-index:99999;pointer-events:none;overflow:hidden}
+#weawk-snow-layer .snowflake{position:absolute;top:-35px;color:#fff;opacity:.85;line-height:1;text-shadow:0 0 5px rgba(255,255,255,.8),0 0 12px rgba(255,255,255,.35);animation-name:weawkSnowFall;animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes weawkSnowFall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}8%{opacity:.9}92%{opacity:.8}100%{transform:translate3d(var(--snow-drift),110vh,0) rotate(360deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){#weawk-snow-layer{display:none}}
 
 </style>
 </head>
@@ -539,29 +539,32 @@ orderForm?.addEventListener("submit",e=>{
   window.location.assign(url);
 });
 
-</script>
 
-/* WEAWK gentle snowfall overlay */
-(function(){
-  if(document.getElementById("weawk-snow")) return;
-  const layer=document.createElement("div");
-  layer.id="weawk-snow";
-  layer.setAttribute("aria-hidden","true");
-  document.body.appendChild(layer);
-  const count=window.matchMedia("(max-width: 700px)").matches?34:58;
-  const glyphs=["❄","❅","❆","✧"];
-  for(let i=0;i<count;i++){
-    const flake=document.createElement("span");
-    flake.className="weawk-flake";
-    flake.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
-    flake.style.left=(Math.random()*100)+"%";
-    flake.style.fontSize=(8+Math.random()*12)+"px";
-    flake.style.opacity=(.28+Math.random()*.55).toFixed(2);
-    flake.style.animationDuration=(10+Math.random()*17)+"s";
-    flake.style.animationDelay=(-Math.random()*24)+"s";
-    flake.style.setProperty("--drift",(-45+Math.random()*90)+"px");
-    layer.appendChild(flake);
+/* WEAWK snowfall: initialize after the page DOM is ready */
+(function startWEAWKSnow(){
+  function createSnow(){
+    if(document.getElementById('weawk-snow-layer')) return;
+    const layer=document.createElement('div');
+    layer.id='weawk-snow-layer';
+    layer.setAttribute('aria-hidden','true');
+    document.body.appendChild(layer);
+    const total=window.innerWidth<700?42:85;
+    const symbols=['❄','❅','❆'];
+    for(let i=0;i<total;i++){
+      const flake=document.createElement('span');
+      flake.className='snowflake';
+      flake.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+      flake.style.left=(Math.random()*100)+'vw';
+      flake.style.fontSize=(10+Math.random()*13)+'px';
+      flake.style.animationDuration=(7+Math.random()*11)+'s';
+      flake.style.animationDelay=(-Math.random()*18)+'s';
+      flake.style.setProperty('--snow-drift',(-70+Math.random()*140)+'px');
+      layer.appendChild(flake);
+    }
   }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',createSnow,{once:true});
+  else createSnow();
 })();
 
+</script>
 </body></html>
